@@ -1,11 +1,25 @@
 stages:
-  - build
   - test
+  - build
   - deploy
+
+test-job:
+  stage: test
+  image: maven:3.8-jdk-17
+  script:
+    - mvn test
 
 build-job:
   stage: build
   script:
-    - echo "Compiling the code..."
-    - echo "Compile pizda."
+    - mvn clean package -DskipTests
+    - docker build -t ci-cd-app:$CI_COMMIT_SHA .
+
+deploy-job:
+  stage: deploy
+  script:
+    - docker tag ci-cd-app:$CI_COMMIT_SHA ci-cd-app:latest
+    - docker stop ci-cd-app || true
+    - docker rm ci-cd-app || true
+    - docker run -d --name ci-cd-app -p 8080:8080 ci-cd-app:latest
 
