@@ -11,6 +11,7 @@ test-job:
 
 build-job:
   stage: build
+  image: maven:3-jdk-8-alpine
   script:
     - mvn clean package -DskipTests
     - docker build -t ci-cd-app:$CI_COMMIT_SHA .
