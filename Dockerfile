@@ -1,4 +1,4 @@
-FROM openjdk:17-jre-slim
+FROM openjdk:8-jre-alpine
 
 COPY target/*.jar app.jar
 
